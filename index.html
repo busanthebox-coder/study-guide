@@ -400,7 +400,7 @@
 
     /* ── 편의시설 ── */
     .fac-grid {
-      display:grid; grid-template-columns:repeat(3,1fr);
+      display:grid; grid-template-columns:repeat(2,1fr);
       gap:1px; background:var(--gray-200);
       border:1px solid var(--gray-200); border-radius:12px; overflow:hidden;
     }
@@ -819,6 +819,30 @@
     .club-join-kakao { background:#FEE500; color:#3C1E1E; }
     .club-join-kakao:hover { background:#f0d800; }
 
+
+    /* 수강료 카드: 할인 표시는 금액 아래에 두고, 휴대폰에서는 한 줄에 한 장씩 */
+    .price-card-badge { position:static; border-radius:6px; font-size:12px; padding:2px 8px; margin-top:2px; white-space:nowrap; }
+    .price-card-total, .price-card-each, .price-card-original { white-space:nowrap; }
+    .price-card-original { font-size:13px; color:var(--gray-500); }
+    .price-card-each { font-size:13px; font-weight:600; color:var(--gray-500); }
+    .price-card-hold { display:block; white-space:nowrap; font-size:12px; }
+    @media(max-width:860px) {
+      .price-cards-wrap { grid-template-columns:1fr; }
+      .price-card {
+        display:grid; grid-template-columns:auto 1fr; align-items:center;
+        column-gap:12px; row-gap:6px; padding:16px; text-align:left;
+        grid-template-areas:"count orig" "period total" "hold badge" "each each";
+      }
+      .price-card-divider { display:none; }
+      .price-card-count { grid-area:count; font-size:18px; }
+      .price-card-period { grid-area:period; font-size:13px; }
+      .price-card-original { grid-area:orig; justify-self:end; }
+      .price-card-total { grid-area:total; justify-self:end; font-size:24px; line-height:1.15; margin:0; }
+      .price-card-badge { grid-area:badge; justify-self:end; margin:0; }
+      .price-card-hold { grid-area:hold; justify-self:start; margin:0; }
+      .price-card-each { grid-area:each; justify-self:end; }
+      .hero::before { background-size:auto, auto 40px; background-position:0 0, right 16px top 16px; }
+    }
   </style>
 </head>
 <body>
@@ -883,8 +907,8 @@
           <div class="step-content">
             <h4>Where to sit?</h4>
             <p>레벨에 따라서 앉으시는 자리가 다릅니다. 테이블은 레벨만 맞다면 자유롭게 앉으시면 되시고, 사람 적은 테이블에 앉아서 진행하시면 됩니다. 늦게 오시면 테이블, 자리 정리가 어려우니 가급적 5분까지 도착 부탁드립니다.</p>
-            <span class="step-tag">🅐 A Side : 입구쪽 3개 테이블</span>
-            <span class="step-tag" style="margin-left:6px;">🅑 B Side : 상담실 옆 3개 테이블</span>
+            <span class="step-tag" style="margin-right:6px;">🅐 A Side : 입구쪽 3개 테이블</span>
+            <span class="step-tag">🅑 B Side : 상담실 옆 3개 테이블</span>
           </div>
         </div>
         <div class="step-row">
@@ -938,7 +962,7 @@
           </thead>
           <tbody>
             <tr>
-              <td rowspan="2">평일<br><small>(월수, 화목 / 요일 선택가능)</small></td>
+              <td rowspan="2">평일<br><small style="font-size:12px; color:var(--gray-500);">(월수, 화목 / 요일 선택가능)</small></td>
               <td>10:30am – 12:05pm</td>
             </tr>
             <tr>
@@ -1058,41 +1082,40 @@
       <p class="sec-sub">크레딧 기반 시스템으로 운영됩니다.</p>
 
       <!-- 수강료 가격표 -->
-      <div class="fees-section-label" style="margin-bottom:12px;">📋 수강료 안내 (정상가)</div>
+      <div class="fees-section-label" style="margin-bottom:12px;">📋 수강료 안내</div>
       <div class="price-cards-wrap">
         <!-- 16회 -->
         <div class="price-card">
           <div class="price-card-count"><strong>16회</strong></div>
-          <div class="price-card-period">3개월</div>
+          <div class="price-card-period">최대 3개월</div>
           <div class="price-card-divider"></div>
-          <div class="price-card-monthly-label">총 납부금액</div>
-          <div class="price-card-total">277,000원</div>
+          <div class="price-card-original">360,000원</div>
+          <div class="price-card-total">327,000원</div>
+          <div class="price-card-badge">33,000원 할인</div>
           <div class="price-card-hold">홀딩 <strong>4회</strong></div>
-          <div class="price-card-monthly-big">월 92,330<span class="price-card-monthly-unit">원/월</span></div>
+          <div class="price-card-each">회당 약 20,438원</div>
         </div>
         <!-- 32회 -->
         <div class="price-card">
-          <div class="price-card-badge">11%↓ 6만원 할인</div>
           <div class="price-card-count"><strong>32회</strong></div>
-          <div class="price-card-period">6개월</div>
+          <div class="price-card-period">최대 6개월</div>
           <div class="price-card-divider"></div>
-          <div class="price-card-monthly-label">총 납부금액</div>
-          <div class="price-card-total">494,000원</div>
+          <div class="price-card-original">720,000원</div>
+          <div class="price-card-total">524,000원</div>
+          <div class="price-card-badge">196,000원 할인</div>
           <div class="price-card-hold">홀딩 <strong>8회</strong> + 추가 <strong>2회</strong></div>
-          <div class="price-card-monthly-big">월 82,330<span class="price-card-monthly-unit">원/월</span></div>
-          <div class="price-card-original">정가 554,000원</div>
+          <div class="price-card-each">회당 16,375원</div>
         </div>
         <!-- 48회 -->
         <div class="price-card">
-          <div class="price-card-badge best">16%↓ 17.4만원 할인</div>
           <div class="price-card-count"><strong>48회</strong></div>
-          <div class="price-card-period">9개월</div>
+          <div class="price-card-period">최대 1년</div>
           <div class="price-card-divider"></div>
-          <div class="price-card-monthly-label">총 납부금액</div>
+          <div class="price-card-original">1,080,000원</div>
           <div class="price-card-total">657,000원</div>
+          <div class="price-card-badge best">423,000원 할인</div>
           <div class="price-card-hold">홀딩 <strong>12회</strong> + 추가 <strong>8회</strong></div>
-          <div class="price-card-monthly-big">월 73,000<span class="price-card-monthly-unit">원/월</span></div>
-          <div class="price-card-original">정가 831,000원</div>
+          <div class="price-card-each">회당 약 13,688원</div>
         </div>
       </div>
 
@@ -1232,7 +1255,7 @@
                 <div class="club-info-row"><span class="club-info-label">📅 일정</span><span>추후 안내</span></div>
                 <div class="club-info-row"><span class="club-info-label">📍 장소</span><span>추후 안내</span></div>
               </div>
-              <span class="club-join-btn" style="pointer-events:none; opacity:.65; cursor:default;">준비중</span>
+              <span class="club-join-btn" style="pointer-events:none; cursor:default; background:var(--gray-100); color:var(--gray-500);">준비중</span>
             </div>
           </div>
         </div>
@@ -1269,7 +1292,7 @@
                 <div class="club-info-row"><span class="club-info-label">📅 일정</span><span>추후 안내</span></div>
                 <div class="club-info-row"><span class="club-info-label">📍 장소</span><span>추후 안내</span></div>
               </div>
-              <span class="club-join-btn club-join-kakao" style="pointer-events:none; opacity:.65; cursor:default;">준비중</span>
+              <span class="club-join-btn club-join-kakao" style="pointer-events:none; cursor:default; background:var(--gray-100); color:var(--gray-500);">준비중</span>
             </div>
           </div>
         </div>
